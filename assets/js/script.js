@@ -2,6 +2,8 @@ const categoryButtons = document.querySelectorAll(
   ".category[data-section]"
 );
 
+const logo = document.querySelector(".logo");
+
 const burger = document.querySelector(".burger");
 const mobileMenu = document.querySelector(".mobile-menu");
 const mobileMenuClose = document.querySelector(".mobile-menu-close");
@@ -13,7 +15,9 @@ const imageModal = document.querySelector("#image-modal");
 const imageModalPhoto = document.querySelector("#image-modal-photo");
 const imageModalClose = document.querySelector("#image-modal-close");
 
-let currentSection = "breakfast";
+const defaultSection = "speshl";
+
+let currentSection = defaultSection;
 let requestNumber = 0;
 
 
@@ -105,13 +109,22 @@ async function loadMenuSection(section) {
 
 
   if (menuTime) {
-  menuTime.style.display = section === "deserts" ? "none" : "";
 
-  menuTime.textContent =
-    section === "breakfast"
-      ? "до 14:00"
-      : "с 14:00";
-}
+    const hideMenuTime =
+      section === "speshl" ||
+      section === "deserts";
+
+    menuTime.style.display =
+      hideMenuTime ? "none" : "";
+
+    menuTime.textContent =
+      hideMenuTime
+        ? ""
+        : section === "breakfast"
+          ? "до 14:00"
+          : "с 14:00";
+
+  }
 
 
   try {
@@ -188,6 +201,35 @@ async function loadMenuSection(section) {
     `;
 
   }
+}
+
+
+/* =========================
+   ПЕРЕХОД НА WINTER
+   ПРИ НАЖАТИИ НА ЛОГОТИП
+========================= */
+
+if (logo && menuContent) {
+
+  logo.addEventListener(
+    "click",
+    function (event) {
+
+      event.preventDefault();
+
+      setMenu(false);
+
+      loadMenuSection(defaultSection);
+
+      window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: "auto"
+      });
+
+    }
+  );
+
 }
 
 
@@ -389,12 +431,15 @@ document.addEventListener(
 
 
 /* =========================
-   ПЕРВАЯ ЗАГРУЗКА
+   ПЕРВАЯ ЗАГРУЗКА — WINTER
 ========================= */
 
-loadMenuSection(
-  "breakfast"
-);
+loadMenuSection(defaultSection);
+
+
+/* =========================
+   ПОИСК ПО КАЛОРИЙНОСТИ
+========================= */
 
 const nutritionSearch =
   document.querySelector("#nutrition-search");

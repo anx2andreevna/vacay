@@ -214,6 +214,65 @@ button {
   gap: 30px;
 }
 
+/* =========================
+   WINTER DECOR
+========================= */
+
+.dishes-list--winter {
+  gap: 30px;
+}
+
+.dishes-list--winter .dish-photo-wrap {
+  overflow: hidden;
+}
+
+.winter-decoration {
+  flex: 1 1 0;
+
+  position: relative;
+
+  width: 100%;
+  min-height: 0;
+  max-height: 75px;
+
+  margin: 4px 0;
+
+  color: #c66b35;
+
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.winter-decoration svg {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  max-width: 120px;
+
+  margin-left: auto;
+}
+
+.dishes-list--winter .dish-info:has(.nutrition) {
+  padding-bottom: 14px;
+}
+
+.dishes-list--winter .nutrition {
+  flex-shrink: 0;
+  max-width: 100%;
+  margin-left: 0;
+}
+
+.dishes-list--winter .dish-title,
+.dishes-list--winter .dish-price {
+  flex-shrink: 0;
+}
+
 .dish-card {
   width: 100%;
   min-height: 147px;
@@ -258,6 +317,7 @@ button {
 .dish-photo--vertical-1 {
   object-position: 50% 70%;
 }
+
 .dish-info {
   position: relative;
 
@@ -938,8 +998,22 @@ button {
   .nutrition-section__title {
     font-size: 6px;
   }
-}
 
+  .winter-snowflake--xs {
+    width: 12px;
+    height: 12px;
+  }
+
+  .winter-snowflake--sm {
+    width: 16px;
+    height: 16px;
+  }
+
+  .winter-snowflake--md {
+    width: 20px;
+    height: 20px;
+  }
+}
 
 .nutrition-search {
   width: 100%;
